@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Покупюрка</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kupur_theme')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <nav class="nav">
+    <button id="keepOpen" class="keepopen" type="button"><span class="dot"></span>Розмін: <b id="navKeep">1000</b> грн</button>
+    <div class="menu" role="group" aria-label="Тема">
+      <button type="button" class="seg" data-theme-btn="light">☀ Світла</button>
+      <button type="button" class="seg" data-theme-btn="dark">☾ Темна</button>
+    </div>
+    <button id="clearBtn" class="outline" type="button">Очистити</button>
+  </nav>
+
+  <h1>Покупюрка</h1>
+
+  <div class="stage">
+
+    <main class="grid">
+
+      <section class="card main">
+        <span class="chip">Усі каси: введи кількість</span>
+        <div class="ctrl">
+          <label for="control">Контрольна сума:</label>
+          <input id="control" type="text" inputmode="decimal" placeholder="Введіть суму" autocomplete="off">
+          <span id="diff" class="diff"></span>
+        </div>
+        <table id="inputTable">
+          <thead><tr><th>Купюра</th><th>К-сть</th><th>Сума</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><td colspan="2">Разом</td><td id="totalIn">0,00</td></tr></tfoot>
+        </table>
+        <button id="splitBtn" class="go" type="button">Залишити розмін <span id="keepLabel">1000</span></button>
+        <div id="msg" class="msg"></div>
+      </section>
+
+      <section class="card green">
+        <span class="chip">Залишити в касі (<span id="keepTitle">1000</span> грн)</span>
+        <table id="keepTable">
+          <thead><tr><th>Купюра</th><th>К-сть</th><th>Сума</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><td colspan="2">Разом</td><td id="totalKeep">0,00</td></tr></tfoot>
+        </table>
+      </section>
+
+      <section class="card violet">
+        <span class="chip">На інкасацію</span>
+        <table id="incTable">
+          <thead><tr><th>Купюра</th><th>К-сть</th><th>Сума</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><td colspan="2">Разом</td><td id="totalInc">0,00</td></tr></tfoot>
+        </table>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="keepModal" hidden>
+  <div class="modal-box" role="dialog" aria-label="Розмін у касі">
+    <div class="modal-title">Скільки грошей має бути в касі</div>
+    <input id="keep" type="text" inputmode="decimal" value="1000" autocomplete="off">
+    <div class="quick">
+      <button type="button" data-v="500">500</button>
+      <button type="button" data-v="1000">1000</button>
+      <button type="button" data-v="1500">1500</button>
+      <button type="button" data-v="2000">2000</button>
+    </div>
+    <button id="keepOk" class="go" type="button">Готово</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
